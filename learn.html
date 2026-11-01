@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Threat Library | CyberShield</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <svg class="site-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3L4 9V18C4 25.5 10 32.2 18 34C26 32.2 32 25.5 32 18V9L18 3Z" fill="url(#logo-grad)" stroke="#00f2fe" stroke-width="2"/>
+        <path d="M12 18L16 22L24 14" stroke="#0a0f1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="logo-grad" x1="4" y1="3" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00f2fe" stop-opacity="0.2"/>
+            <stop offset="1" stop-color="#4facfe" stop-opacity="0.4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Cyber<span>Shield</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html" class="active">Threat Guide (50)</a></li>
+      <li><a href="tutorials.html">Video Tutorials</a></li>
+      <li><a href="quiz.html">Security Quiz</a></li>
+      <li><a href="about-contact.html">About & Contact</a></li>
+    </ul>
+    <form action="learn.html" method="GET" class="nav-search-form">
+      <input type="text" name="q" class="nav-search-input" placeholder="Quick search...">
+    </form>
+  </nav>
+
+  <main class="container">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h2>Cybersecurity Awareness Library</h2>
+      <p style="color: var(--text-secondary);">Explore 50 comprehensive micro-articles covering web safety, phishing, passwords, and privacy.</p>
+    </div>
+
+    <!-- Search and Category Filter -->
+    <div class="search-box">
+      <input type="text" id="threatSearch" placeholder="Search 50 topics (e.g., Phishing, Passphrase, Wi-Fi, Ransomware)...">
+      <select id="categoryFilter" class="filter-select">
+        <option value="all">All Categories (50)</option>
+        <option value="phishing">Phishing & Social Eng.</option>
+        <option value="auth">Passwords & Auth</option>
+        <option value="network">Network & Wi-Fi</option>
+        <option value="malware">Malware & Attacks</option>
+        <option value="privacy">Privacy & Data</option>
+      </select>
+    </div>
+
+    <!-- Dynamic Container for 50 Articles -->
+    <div class="grid" id="articlesContainer">
+      <!-- Generated automatically by script.js -->
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CyberShield Project. Designed for Web Terminology Assignment.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

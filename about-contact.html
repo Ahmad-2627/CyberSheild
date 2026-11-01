@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Contact | CyberShield</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <svg class="site-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3L4 9V18C4 25.5 10 32.2 18 34C26 32.2 32 25.5 32 18V9L18 3Z" fill="url(#logo-grad)" stroke="#00f2fe" stroke-width="2"/>
+        <path d="M12 18L16 22L24 14" stroke="#0a0f1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="logo-grad" x1="4" y1="3" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00f2fe" stop-opacity="0.2"/>
+            <stop offset="1" stop-color="#4facfe" stop-opacity="0.4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Cyber<span>Shield</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="learn.html">Threat Guide</a></li>
+      <li><a href="tutorials.html">Video Tutorials</a></li>
+      <li><a href="quiz.html">Security Quiz</a></li>
+      <li><a href="about-contact.html" class="active">About & Contact</a></li>
+    </ul>
+    <form action="learn.html" method="GET" class="nav-search-form">
+      <input type="text" name="q" class="nav-search-input" placeholder="Quick search...">
+    </form>
+  </nav>
+
+  <main class="container">
+    
+    <!-- About Project Section -->
+    <div class="card" style="margin-bottom: 2.5rem;">
+      <h2>About CyberShield</h2>
+      <p style="margin-top: 1rem;">CyberShield is a dedicated student-led web platform designed to make cybersecurity awareness simple, accessible, and practical for everyday internet users.</p>
+      <p style="margin-top: 0.8rem; color: var(--text-secondary);">Instead of overwhelming visitors with complex technical jargon, we combine 50 micro-articles, 20 curated video guides, and an interactive 10-question scenario quiz to promote strong digital hygiene.</p>
+    </div>
+
+    <!-- Meet Our Team Section -->
+    <div style="margin-bottom: 2.5rem;">
+      <h2 style="text-align: center; margin-bottom: 1.5rem; color: var(--accent-cyan);">Meet The Team</h2>
+      
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        
+        <!-- Team Member 1 -->
+        <div class="card team-card" style="text-align: center;">
+          <img src="/MUHAMMAD-AHMAD-20kb.jpg" alt="Team Member" class="team-img">
+          <h3 style="margin-top: 1rem;">Muhammad Ahmad</h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">Lead Developer & Designer</p>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">Roll No: 1030</p>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">BSIT Student. Responsible for front-end architecture, UI/UX styling, and JavaScript interactive logic.</p>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="card team-card" style="text-align: center;">
+          <img src="/MOIZ-SHLMR.jpg" alt="Team Member" class="team-img">
+          <h3 style="margin-top: 1rem;">Abdul Moeez</h3>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">Content & Research Lead</p>
+          <p style="color: var(--accent-cyan); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">Roll No: 1005</p>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">BSIT Student. Responsible for cybersecurity article curation, quiz logic design, and video resources.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Contact Us Form Section -->
+    <div class="card">
+      <h2>Contact Our Team</h2>
+      <p style="margin: 0.5rem 0 1.5rem; color: var(--text-secondary);">Have any questions or suggestions regarding the project? Send us a message!</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" required placeholder="Write your message or feedback here..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+        <p id="formStatus" style="display: none; margin-top: 1rem; text-align: center; font-weight: 600;"></p>
+      </form>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CyberShield Project. Designed for Web Terminology Assignment.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
