@@ -1,54 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security Quiz | CyberShield</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Quiz | CyberShield</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <svg
+          class="site-logo"
+          viewBox="0 0 36 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 3L4 9V18C4 25.5 10 32.2 18 34C26 32.2 32 25.5 32 18V9L18 3Z"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
 
-  <nav class="navbar">
-    <a href="index.html" class="nav-brand">
-      <svg class="site-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 3L4 9V18C4 25.5 10 32.2 18 34C26 32.2 32 25.5 32 18V9L18 3Z" fill="url(#logo-grad)" stroke="#00f2fe" stroke-width="2"/>
-        <path d="M12 18L16 22L24 14" stroke="#0a0f1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <defs>
-          <linearGradient id="logo-grad" x1="4" y1="3" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#00f2fe" stop-opacity="0.2"/>
-            <stop offset="1" stop-color="#4facfe" stop-opacity="0.4"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      Cyber<span>Shield</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="learn.html">Threat Guide</a></li>
-      <li><a href="tutorials.html">Video Tutorials</a></li>
-      <li><a href="quiz.html" class="active">Security Quiz (10)</a></li>
-      <li><a href="about-contact.html">About & Contact</a></li>
-    </ul>
-    <form action="learn.html" method="GET" class="nav-search-form">
-      <input type="text" name="q" class="nav-search-input" placeholder="Quick search...">
-    </form>
-  </nav>
+          <path
+            d="M12 18L16 22L24 14"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
 
-  <main class="container">
-    <div style="text-align: center; margin-bottom: 2rem;">
-      <h2>Test Your Cyber Readiness</h2>
-      <p style="color: var(--text-secondary);">Answer scenario-based questions to measure your security awareness.</p>
-    </div>
+        Cyber<span>Shield</span>
+      </a>
 
-    <div class="quiz-container" id="quizBox">
-      <!-- Quiz dynamic content loaded via script.js -->
-    </div>
-  </main>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learn.html">Threat Guide</a></li>
+        <li><a href="tutorials.html">Video Tutorials</a></li>
+        <li><a href="quiz.html" class="active">Security Quiz (10)</a></li>
+        <li><a href="about-contact.html">About & Contact</a></li>
+      </ul>
 
-  <footer>
-    <p>&copy; 2026 CyberShield Project. Designed for Web Terminology Assignment.</p>
-  </footer>
+      <form action="learn.html" method="GET" class="nav-search-form">
+        <input
+          type="search"
+          name="q"
+          class="nav-search-input"
+          placeholder="Quick search..."
+          aria-label="Search cybersecurity topics"
+        />
 
-  <script src="script.js"></script>
-</body>
+        <button type="submit" class="nav-search-button">Search</button>
+      </form>
+    </nav>
+
+    <main class="container quiz-page">
+      <section class="quiz-intro">
+        <span class="quiz-label">TEST YOUR KNOWLEDGE</span>
+
+        <h1>Security Awareness Quiz</h1>
+
+        <p>
+          Test your cybersecurity knowledge through real-world scenarios. Choose
+          the safest response and learn from each answer.
+        </p>
+
+        <div class="quiz-info">
+          <div class="quiz-info-item">
+            <strong>10</strong>
+            <span>Questions</span>
+          </div>
+
+          <div class="quiz-info-item">
+            <strong>4</strong>
+            <span>Options per Question</span>
+          </div>
+
+          <div class="quiz-info-item">
+            <strong>Instant</strong>
+            <span>Explanations</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-section">
+        <div class="quiz-section-heading">
+          <h2>Start Your Quiz</h2>
+          <p>Read each scenario carefully before selecting your answer.</p>
+        </div>
+
+        <div class="quiz-container" id="quizBox">
+          <!-- Quiz content is loaded dynamically using JavaScript -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2026 CyberShield Project. Designed for Web Terminology
+        Assignment.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
 </html>
