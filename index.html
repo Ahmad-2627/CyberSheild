@@ -1,74 +1,413 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberShield | Simple Web Security Awareness</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <nav class="navbar">
-    <a href="index.html" class="nav-brand">
-      <svg class="site-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 3L4 9V18C4 25.5 10 32.2 18 34C26 32.2 32 25.5 32 18V9L18 3Z" fill="url(#logo-grad)" stroke="#00f2fe" stroke-width="2"/>
-        <path d="M12 18L16 22L24 14" stroke="#0a0f1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <defs>
-          <linearGradient id="logo-grad" x1="4" y1="3" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#00f2fe" stop-opacity="0.2"/>
-            <stop offset="1" stop-color="#4facfe" stop-opacity="0.4"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      Cyber<span>Shield</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="learn.html">Threat Guide</a></li>
-      <li><a href="tutorials.html">Video Tutorials</a></li>
-      <li><a href="quiz.html">Security Quiz</a></li>
-      <li><a href="about-contact.html">About & Contact</a></li>
-    </ul>
-    <form action="learn.html" method="GET" class="nav-search-form">
-      <input type="text" name="q" class="nav-search-input" placeholder="Quick search...">
-    </form>
-  </nav>
+    <meta
+      name="description"
+      content="CyberShield helps you understand online threats, learn practical cybersecurity habits, and improve your digital safety."
+    />
 
-  <section class="hero">
-    <span class="hero-badge">Cyber Safety Made Simple</span>
-    <h1>Understand Digital Risks Without Confusing Jargon</h1>
-    <p>Learn how to recognize online scams, protect your personal accounts, and navigate the internet safely with clear, interactive micro-guides.</p>
-    <div>
-      <a href="learn.html" class="btn">Explore Threats</a>
-      <a href="quiz.html" class="btn btn-secondary">Test Your Knowledge</a>
-    </div>
-  </section>
+    <title>CyberShield | Digital Safety Made Simple</title>
 
-  <main class="container">
-    <h2 style="text-align: center; margin-bottom: 1.5rem;">How CyberShield Helps You</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">🔍</div>
-        <h3>Simple Threat Explanations</h3>
-        <p>No complex technical terms. We break down phishing, malware, and password attacks into easy everyday concepts.</p>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-brand">
+        <svg
+          class="site-logo"
+          viewBox="0 0 36 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 3L4 9V18C4 25.5 10 32.2 18 34C26 32.2 32 25.5 32 18V9L18 3Z"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 18L16 22L24 14"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        Cyber<span>Shield</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="learn.html">Threat Guide</a></li>
+        <li><a href="tutorials.html">Video Tutorials</a></li>
+        <li><a href="quiz.html">Security Quiz</a></li>
+        <li><a href="about-contact.html">About & Contact</a></li>
+      </ul>
+
+      <form action="learn.html" method="GET" class="nav-search-form">
+        <input
+          type="search"
+          name="q"
+          class="nav-search-input"
+          placeholder="Quick search..."
+          aria-label="Search cybersecurity topics"
+        />
+
+        <button type="submit" class="nav-search-button">Search</button>
+      </form>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero home-hero">
+      <div class="home-hero-inner">
+        <div class="home-hero-content">
+          <span class="home-eyebrow"> DIGITAL SAFETY STARTS HERE </span>
+
+          <h1>
+            Stay Informed.
+            <span>Stay Protected.</span>
+          </h1>
+
+          <p>
+            The digital world offers endless opportunities, but it also comes
+            with risks. Learn to recognize online threats, build safer habits,
+            and protect your digital life with CyberShield.
+          </p>
+
+          <div class="home-hero-actions">
+            <a href="learn.html" class="btn"> Explore Threats </a>
+
+            <a href="quiz.html" class="btn btn-secondary">
+              Take the Security Quiz
+            </a>
+          </div>
+
+          <div class="home-hero-note">
+            <span class="home-status-dot"></span>
+            Practical cybersecurity awareness for everyone
+          </div>
+        </div>
+
+        <!-- Hero Information Panel -->
+        <div class="home-hero-panel">
+          <div class="home-panel-header">
+            <div>
+              <span class="home-panel-label"> YOUR DIGITAL SAFETY </span>
+
+              <h2>Know the risks. Make safer choices.</h2>
+            </div>
+
+            <div class="home-shield-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M24 4L7 11V22C7 32 14 41 24 44C34 41 41 32 41 22V11L24 4Z"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M16 24L21 29L32 18"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="home-panel-divider"></div>
+
+          <div class="home-safety-item">
+            <div class="home-safety-number">01</div>
+
+            <div>
+              <h3>Recognize Threats</h3>
+              <p>
+                Understand scams, phishing, malware, and other online risks.
+              </p>
+            </div>
+
+            <span class="home-item-arrow">↗</span>
+          </div>
+
+          <div class="home-safety-item">
+            <div class="home-safety-number">02</div>
+
+            <div>
+              <h3>Learn Safe Practices</h3>
+              <p>
+                Discover practical ways to protect your accounts and devices.
+              </p>
+            </div>
+
+            <span class="home-item-arrow">↗</span>
+          </div>
+
+          <div class="home-safety-item">
+            <div class="home-safety-number">03</div>
+
+            <div>
+              <h3>Test Your Knowledge</h3>
+              <p>
+                Practice making safer decisions through interactive quizzes.
+              </p>
+            </div>
+
+            <span class="home-item-arrow">↗</span>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-icon">🎥</div>
-        <h3>Practical Video Tutorials</h3>
-        <p>Watch short visual guides on identifying suspicious messages, setting up 2FA, and protecting public Wi-Fi access.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🎯</div>
-        <h3>Interactive Knowledge Checks</h3>
-        <p>Test your real-world readiness with fast scenario-based quizzes that provide immediate visual feedback.</p>
-      </div>
-    </div>
-  </main>
+    </header>
 
-  <footer>
-    <p>&copy; 2026 CyberShield Project. Designed for Web Terminology Assignment.</p>
-  </footer>
+    <!-- Main Content -->
+    <main>
+      <!-- Features Section -->
+      <section class="container home-features-section">
+        <div class="home-section-heading">
+          <span class="home-eyebrow"> EXPLORE CYBERSHIELD </span>
 
-  <script src="script.js"></script>
-</body>
+          <h2>Everything You Need to Learn About Online Safety</h2>
+
+          <p>
+            Start with the basics, explore practical lessons, and check how much
+            you have learned.
+          </p>
+        </div>
+
+        <div class="grid home-feature-grid">
+          <!-- Feature 1 -->
+          <article class="card home-feature-card">
+            <div class="home-feature-top">
+              <div class="home-feature-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="10.8"
+                    cy="10.8"
+                    r="6.8"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="M16 16L21 21"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M8 10.8H13.5M10.8 8V13.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+
+              <span class="home-feature-index">01</span>
+            </div>
+
+            <h3>Cyber Threat Guide</h3>
+
+            <p>
+              Explore common cyber threats, understand how they work, and learn
+              how to protect yourself from them.
+            </p>
+
+            <a href="learn.html" class="home-feature-link">
+              Explore the guide
+              <span>→</span>
+            </a>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="card home-feature-card">
+            <div class="home-feature-top">
+              <div class="home-feature-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="M10 8L16 12L10 16V8Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <span class="home-feature-index">02</span>
+            </div>
+
+            <h3>Video Tutorials</h3>
+
+            <p>
+              Learn through visual tutorials covering useful cybersecurity
+              topics and practical digital safety techniques.
+            </p>
+
+            <a href="tutorials.html" class="home-feature-link">
+              Watch tutorials
+              <span>→</span>
+            </a>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="card home-feature-card">
+            <div class="home-feature-top">
+              <div class="home-feature-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M8 4H6C4.9 4 4 4.9 4 6V20H20V6C20 4.9 19.1 4 18 4H16"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9 4H15V7H9V4Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8 12L10 14L14 10"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8 17H16"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+
+              <span class="home-feature-index">03</span>
+            </div>
+
+            <h3>Security Quiz</h3>
+
+            <p>
+              Challenge yourself with real-world scenarios and test your
+              understanding of cybersecurity awareness.
+            </p>
+
+            <a href="quiz.html" class="home-feature-link">
+              Test your knowledge
+              <span>→</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Learning Path Section -->
+      <section class="home-learning-section">
+        <div class="container">
+          <div class="home-learning-content">
+            <div class="home-learning-text">
+              <span class="home-eyebrow"> YOUR LEARNING JOURNEY </span>
+
+              <h2>Small Steps. Stronger Digital Safety.</h2>
+
+              <p>
+                You do not need to be a technology expert to stay safer online.
+                Start learning one concept at a time and gradually improve your
+                awareness.
+              </p>
+
+              <a href="learn.html" class="btn"> Start Learning </a>
+            </div>
+
+            <div class="home-learning-steps">
+              <div class="home-learning-step">
+                <span class="home-step-number">01</span>
+
+                <div>
+                  <h3>Understand</h3>
+                  <p>Learn about common online threats.</p>
+                </div>
+              </div>
+
+              <div class="home-learning-step">
+                <span class="home-step-number">02</span>
+
+                <div>
+                  <h3>Practice</h3>
+                  <p>Discover practical ways to stay safe.</p>
+                </div>
+              </div>
+
+              <div class="home-learning-step">
+                <span class="home-step-number">03</span>
+
+                <div>
+                  <h3>Improve</h3>
+                  <p>Test your knowledge and build awareness.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Call to Action -->
+      <section class="container home-cta-section">
+        <div class="home-cta">
+          <span class="home-eyebrow"> TAKE THE FIRST STEP </span>
+
+          <h2>Your Digital Safety Matters.</h2>
+
+          <p>
+            Start exploring cybersecurity and make more informed decisions every
+            time you go online.
+          </p>
+
+          <a href="quiz.html" class="btn"> Test Your Knowledge </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 CyberShield Project. Designed for Web Technologies.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
 </html>
