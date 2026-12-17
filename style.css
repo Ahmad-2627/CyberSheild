@@ -2253,13 +2253,11 @@ footer p {
     }
 }
 
-
 /* =========================================================
    13. ACCESSIBILITY
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -2268,5 +2266,4 @@ footer p {
         transition-duration: 0.01ms !important;
     }
 }
-
-/* End of CyberShield Stylesheet */
+/* This is the End*/
