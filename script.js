@@ -1,11 +1,17 @@
-// --- CyberShield Expanded Master Logic with Modal Details ---
+/* =========================================================
+   CYBERSHIELD
+   Organized JavaScript
+   HTML + CSS + Vanilla JavaScript
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ==========================================
-  // 1. 50 ARTICLES DATABASE WITH FULL DETAILS
-  // ==========================================
+  /* =====================================================
+       1. THREAT GUIDE — ARTICLES DATABASE
+       ===================================================== */
+
   const articlesData = [
-    // Phishing & Social Engineering (1-10)
+    // Phishing & Social Engineering (1–10)
+
     {
       title: "Spotting Phishing Email Headers",
       category: "phishing",
@@ -77,7 +83,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Phishing kits automatically mirror legitimate login pages (Google, Microsoft, University Portals) down to every stylesheet and image. Any credentials typed into these inputs are instantly captured by the attacker's server.",
     },
 
-    // Passwords & Auth (11-20)
+    // Passwords & Authentication (11–20)
+
     {
       title: "Passphrase vs Complex Password",
       category: "auth",
@@ -149,7 +156,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Every Wi-Fi router comes with default credentials like username 'admin' and password 'password'. If left unchanged, malicious websites can execute scripts that alter your router's DNS settings and intercept your traffic.",
     },
 
-    // Network & Wi-Fi Safety (21-30)
+    // Network & Wi-Fi Safety (21–30)
+
     {
       title: "Public Wi-Fi Eavesdropping",
       category: "network",
@@ -221,7 +229,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Securing your home router requires changing the admin password, disabling remote WAN management, updating firmware regularly, and isolating IoT smart devices on a separate guest network.",
     },
 
-    // Malware & Threats (31-40)
+    // Malware & Threats (31–40)
+
     {
       title: "Ransomware Encryptors",
       category: "malware",
@@ -293,7 +302,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Fileless malware injects malicious code directly into volatile RAM or legitimate operating system processes like PowerShell, leaving no trace on the physical hard drive for traditional antivirus scanners.",
     },
 
-    // Account & Data Privacy (41-50)
+    // Account & Data Privacy (41–50)
+
     {
       title: "Social Media Privacy Audits",
       category: "privacy",
@@ -366,12 +376,27 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   ];
 
-  const articlesContainer = document.getElementById("articlesContainer");
-  const searchInput = document.getElementById("threatSearch");
-  const categoryFilter = document.getElementById("categoryFilter");
+  /* =====================================================
+       2. THREAT GUIDE — SEARCH AND FILTER
+       ===================================================== */
 
-  if (articlesContainer) {
+  function initializeThreatGuide() {
+    const articlesContainer = document.getElementById("articlesContainer");
+
+    const searchInput = document.getElementById("threatSearch");
+
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    // Stop if this is not the Threat Guide page.
+
+    if (!articlesContainer) return;
+
+    // Display all articles initially.
+
     renderArticles(articlesData);
+
+    // Read search query from the navbar.
+
     const urlParams = new URLSearchParams(window.location.search);
     const searchQuery = urlParams.get("q");
 
@@ -379,108 +404,200 @@ document.addEventListener("DOMContentLoaded", () => {
       searchInput.value = searchQuery;
       filterArticles();
     }
+
+    // Search while the user types.
+
     if (searchInput) {
       searchInput.addEventListener("input", filterArticles);
     }
+
+    // Filter when category changes.
+
     if (categoryFilter) {
       categoryFilter.addEventListener("change", filterArticles);
     }
-  }
 
-  function renderArticles(list) {
-    articlesContainer.innerHTML = "";
-    if (list.length === 0) {
-      articlesContainer.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary); padding: 2rem;">No articles found matching your criteria.</p>`;
-      return;
+    // Display article cards.
+
+    function renderArticles(list) {
+      articlesContainer.innerHTML = "";
+
+      if (list.length === 0) {
+        articlesContainer.innerHTML = `
+                    <p class="no-results">
+                        No articles found matching your criteria.
+                    </p>
+                `;
+
+        return;
+      }
+
+      list.forEach((article) => {
+        // Find the article's original database position.
+
+        const originalIndex = articlesData.indexOf(article);
+
+        const card = document.createElement("div");
+
+        card.className = "card threat-card";
+
+        card.innerHTML = `
+                    <span class="category-badge">
+                        ${article.category.toUpperCase()}
+                    </span>
+
+                    <h3>${article.title}</h3>
+
+                    <p>${article.desc}</p>
+
+                    <button
+                        type="button"
+                        class="btn-readmore"
+                        data-article-index="${originalIndex}"
+                    >
+                        Read Full Detail &rarr;
+                    </button>
+                `;
+
+        articlesContainer.appendChild(card);
+      });
     }
 
-    list.forEach((item) => {
-      const originalIndex = articlesData.indexOf(item);
+    // Search and filter articles.
 
-      const card = document.createElement("div");
-      card.className = "card threat-card";
+    function filterArticles() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
 
-      card.innerHTML = `
-        <span class="category-badge">
-          ${item.category.toUpperCase()}
-        </span>
+      const selectedCategory = categoryFilter ? categoryFilter.value : "all";
 
-        <h3>${item.title}</h3>
+      const filteredArticles = articlesData.filter((article) => {
+        const searchableText = `
+                    ${article.title}
+                    ${article.desc}
+                    ${article.fullDetail}
+                `.toLowerCase();
 
-        <p>${item.desc}</p>
+        const matchesSearch = searchableText.includes(query);
 
-        <button
-          class="btn-readmore"
-          onclick="openDetailModal(${originalIndex})"
-        >
-          Read Full Detail &rarr;
-        </button>
-      `;
+        const matchesCategory =
+          selectedCategory === "all" || article.category === selectedCategory;
 
-      articlesContainer.appendChild(card);
+        return matchesSearch && matchesCategory;
+      });
+
+      renderArticles(filteredArticles);
+    }
+
+    // Handle article button clicks using one event listener.
+
+    articlesContainer.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-article-index]");
+
+      if (!button) return;
+
+      const index = Number(button.dataset.articleIndex);
+
+      openDetailModal(index);
     });
   }
 
-  function filterArticles() {
-    const query = searchInput ? searchInput.value.toLowerCase() : "";
-    const cat = categoryFilter ? categoryFilter.value : "all";
+  /* =====================================================
+       3. THREAT GUIDE — ARTICLE DETAIL MODAL
+       ===================================================== */
 
-    const filtered = articlesData.filter((item) => {
-      const matchesSearch =
-        item.title.toLowerCase().includes(query) ||
-        item.desc.toLowerCase().includes(query);
-      const matchesCat = cat === "all" || item.category === cat;
-      return matchesSearch && matchesCat;
-    });
+  function openDetailModal(index) {
+    const article = articlesData[index];
 
-    renderArticles(filtered);
-  }
-
-  // ==========================================
-  // MODAL POPUP SYSTEM FOR FULL DETAILS
-  // ==========================================
-  window.openDetailModal = (index) => {
-    // Find item based on current filtered/unfiltered list
-    const item = articlesData[index];
-    if (!item) return;
+    if (!article) return;
 
     let modal = document.getElementById("detailModal");
+
+    // Create the modal if it does not exist.
+
     if (!modal) {
       modal = document.createElement("div");
+
       modal.id = "detailModal";
       modal.className = "modal-overlay";
+
       document.body.appendChild(modal);
     }
 
-    modal.innerHTML = `
-      <div class="modal-content">
-        <span class="category-badge" style="margin-bottom: 0.8rem; display: inline-block;">${item.category.toUpperCase()}</span>
-        <h2>${item.title}</h2>
-        <p style="margin: 1.2rem 0; color: var(--text-primary); line-height: 1.7;">${item.fullDetail}</p>
-        <button class="btn" onclick="closeDetailModal()" style="margin-top: 1rem; width: 100%;">Close Details</button>
-      </div>
-    `;
-    modal.style.display = "flex";
-  };
+    // Build modal content safely.
 
-  window.closeDetailModal = () => {
+    const modalContent = document.createElement("div");
+
+    modalContent.className = "modal-content";
+
+    const category = document.createElement("span");
+
+    category.className = "category-badge";
+    category.textContent = article.category.toUpperCase();
+
+    const title = document.createElement("h2");
+
+    title.textContent = article.title;
+
+    const detail = document.createElement("p");
+
+    detail.textContent = article.fullDetail;
+
+    detail.style.margin = "1.2rem 0";
+    detail.style.color = "var(--text-primary)";
+    detail.style.lineHeight = "1.7";
+
+    const closeButton = document.createElement("button");
+
+    closeButton.type = "button";
+    closeButton.className = "btn";
+    closeButton.textContent = "Close Details";
+
+    closeButton.style.width = "100%";
+    closeButton.style.marginTop = "1rem";
+
+    closeButton.addEventListener("click", closeDetailModal);
+
+    modalContent.append(category, title, detail, closeButton);
+
+    modal.innerHTML = "";
+
+    modal.appendChild(modalContent);
+
+    modal.style.display = "flex";
+  }
+
+  // Close modal.
+
+  function closeDetailModal() {
     const modal = document.getElementById("detailModal");
+
     if (modal) {
       modal.style.display = "none";
     }
-  };
+  }
 
-  // Close modal when clicking outside content box
-  window.addEventListener("click", (e) => {
+  // Close modal by clicking outside its content.
+
+  window.addEventListener("click", (event) => {
     const modal = document.getElementById("detailModal");
-    if (e.target === modal) {
-      modal.style.display = "none";
+
+    if (modal && event.target === modal) {
+      closeDetailModal();
     }
   });
 
-  // ==========================================
-  // 10 SCENARIO QUIZ ENGINE
-  // ==========================================
+  // Close modal with Escape key.
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeDetailModal();
+    }
+  });
+
+  /* =====================================================
+       4. SECURITY QUIZ — QUESTIONS DATABASE
+       ===================================================== */
+
   const quizData = [
     {
       question:
@@ -495,6 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "Notice the fake domain name 'netfIix-verify.com'. Never click urgent billing links in unexpected emails.",
     },
+
     {
       question:
         "2. Which password strategy offers the HIGHEST security against automated hacking bots?",
@@ -508,6 +626,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "Length is the single most important factor. Long passphrases take centuries for brute-force tools to crack.",
     },
+
     {
       question:
         "3. You connect to a public Wi-Fi network at a local coffee shop. Which action should you avoid?",
@@ -521,6 +640,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "Unencrypted public Wi-Fi allows packet sniffing; sensitive banking should only be done via VPN or mobile cellular data.",
     },
+
     {
       question:
         "4. What is the main purpose of Two-Factor Authentication (2FA)?",
@@ -534,6 +654,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "2FA ensures that a compromised password alone is not enough to break into your account.",
     },
+
     {
       question:
         "5. A pop-up window appears on a website warning: 'YOUR COMPUTER IS INFECTED! Call 1-800-XXX to fix now!'. What is this?",
@@ -547,6 +668,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "Real operating systems never display browser pop-ups asking you to call phone numbers for virus removal.",
     },
+
     {
       question:
         "6. What does the padlock icon next to a website URL in your browser bar indicate?",
@@ -560,6 +682,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "HTTPS encrypts data in transit. However, bad phishing sites can also have HTTPS padlocks, so always check the domain name!",
     },
+
     {
       question:
         "7. You receive an SMS from an unknown number: 'Your package is waiting for delivery. Confirm address here: bit.ly/x9y3z'. What attack is this?",
@@ -573,6 +696,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "Smishing uses SMS text messages with shortened links to steal user login or payment credentials.",
     },
+
     {
       question: "8. How does Ransomware affect a target computer?",
       options: [
@@ -585,6 +709,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "Ransomware encrypts critical files and displays a payment ransom note.",
     },
+
     {
       question:
         "9. Why is downloading 'Cracked' or 'Pirated' software dangerous?",
@@ -598,6 +723,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explanation:
         "Hacking groups package malicious backdoors inside free pirated software installers.",
     },
+
     {
       question:
         "10. What is an Authenticator App (like Google Authenticator) safer than SMS text 2FA?",
@@ -613,79 +739,236 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   ];
 
-  let currentQ = 0;
-  let score = 0;
+  /* =====================================================
+       5. SECURITY QUIZ — QUIZ ENGINE
+       ===================================================== */
 
-  const quizBox = document.getElementById("quizBox");
-  if (quizBox) {
-    loadQuiz();
-  }
+  function initializeQuiz() {
+    const quizBox = document.getElementById("quizBox");
 
-  function loadQuiz() {
-    if (currentQ >= quizData.length) {
+    // Stop if this is not the Quiz page.
+
+    if (!quizBox) return;
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    // Display the current question.
+
+    function loadQuiz() {
+      // Check whether all questions are completed.
+
+      if (currentQuestion >= quizData.length) {
+        showQuizResults();
+
+        return;
+      }
+
+      const question = quizData[currentQuestion];
+
       quizBox.innerHTML = `
-        <div style="text-align: center;">
-          <h2 style="color: var(--accent-cyan); font-size: 2rem;">Quiz Finished! 🎉</h2>
-          <p style="font-size: 1.3rem; margin: 1.2rem 0;">Your Score: <strong>${score} / ${quizData.length}</strong></p>
-          <div style="background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: left;">
-            <p><strong>Performance Feedback:</strong></p>
-            <p style="color: var(--text-secondary); margin-top: 0.5rem;">
-              ${
-                score >= 8
-                  ? "Excellent Cyber Awareness! You know how to identify scams and secure accounts."
-                  : score >= 5
-                    ? "Good effort! Review our Threat Guide and Video Tutorials to strengthen your knowledge."
-                    : "Keep learning! Review our 50 Threat Articles to improve your security awareness."
-              }
-            </p>
-          </div>
-          <button class="btn" onclick="location.reload()">Restart 10-Question Quiz</button>
-        </div>
-      `;
-      return;
+
+                <div class="quiz-progress">
+
+                    <span>
+                        Question ${currentQuestion + 1} of ${quizData.length}
+                    </span>
+
+                    <span>
+                        Score: ${score}
+                    </span>
+
+                </div>
+
+                <p class="quiz-question">
+                    ${question.question}
+                </p>
+
+                <div class="quiz-options">
+
+                    ${question.options
+                      .map(
+                        (option, index) => `
+
+                        <button
+                            type="button"
+                            class="option-btn"
+                            data-answer="${index}"
+                        >
+                            ${option}
+                        </button>
+
+                    `,
+                      )
+                      .join("")}
+
+                </div>
+
+            `;
     }
 
-    const q = quizData[currentQ];
-    let html = `
-      <div style="display: flex; justify-content: space-title; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-        <span style="color: var(--accent-cyan); font-weight: 600;">Question ${currentQ + 1} of ${quizData.length}</span>
-        <span style="color: var(--text-secondary); font-size: 0.85rem;">Score: ${score}</span>
-      </div>
-      <p class="quiz-question">${q.question}</p>
-    `;
+    // Check the selected answer.
 
-    q.options.forEach((opt, idx) => {
-      html += `<button class="option-btn" onclick="checkAnswer(${idx})">${opt}</button>`;
+    function checkAnswer(selectedAnswer) {
+      const question = quizData[currentQuestion];
+
+      if (!question) return;
+
+      if (selectedAnswer === question.correct) {
+        score++;
+
+        alert("✅ CORRECT ANSWER!\n\n" + question.explanation);
+      } else {
+        alert("❌ INCORRECT ANSWER!\n\n" + question.explanation);
+      }
+
+      currentQuestion++;
+
+      loadQuiz();
+    }
+
+    // Display final quiz results.
+
+    function showQuizResults() {
+      let feedback = "";
+
+      if (score >= 8) {
+        feedback =
+          "🤩 Excellent Cyber Awareness! You know how to identify scams and secure accounts.";
+      } else if (score >= 5) {
+        feedback =
+          "😊 Good effort! Review our Threat Guide and Video Tutorials to strengthen your knowledge.";
+      } else {
+        feedback =
+          "😢 Keep learning! Review our 50 Threat Articles to improve your security awareness.";
+      }
+
+      quizBox.innerHTML = `
+
+                <div class="quiz-results">
+
+                    <h2>Quiz Finished!</h2>
+
+                    <p class="quiz-final-score">
+                        Your Score:
+                        <strong>${score} / ${quizData.length}</strong>
+                    </p>
+
+                    <div class="quiz-feedback">
+
+                        <p>
+                            <strong>Performance Feedback:</strong>
+                        </p>
+
+                        <p>${feedback}</p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn"
+                        data-action="restart-quiz"
+                    >
+                        Restart 10-Question Quiz
+                    </button>
+
+                </div>
+
+            `;
+    }
+
+    // Handle answer and restart button clicks.
+
+    quizBox.addEventListener("click", (event) => {
+      const answerButton = event.target.closest("[data-answer]");
+
+      const restartButton = event.target.closest(
+        '[data-action="restart-quiz"]',
+      );
+
+      // Restart the quiz.
+
+      if (restartButton) {
+        currentQuestion = 0;
+        score = 0;
+
+        loadQuiz();
+
+        return;
+      }
+
+      // Check the selected answer.
+
+      if (answerButton) {
+        const selectedAnswer = Number(answerButton.dataset.answer);
+
+        checkAnswer(selectedAnswer);
+      }
     });
 
-    quizBox.innerHTML = html;
+    // Start the quiz.
+
+    loadQuiz();
   }
 
-  window.checkAnswer = (selected) => {
-    const q = quizData[currentQ];
-    if (selected === q.correct) {
-      score++;
-      alert("✅ CORRECT ANSWER!\n\n" + q.explanation);
-    } else {
-      alert("❌ INCORRECT!\n\n" + q.explanation);
-    }
-    currentQ++;
-    loadQuiz();
-  };
+  /* =====================================================
+       6. CONTACT FORM — VALIDATION AND SUBMISSION MESSAGE
+       ===================================================== */
 
-  // ==========================================
-  // 3. CONTACT FORM SUBMISSION
-  // ==========================================
-  const contactForm = document.getElementById("contactForm");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const status = document.getElementById("formStatus");
-      status.style.display = "block";
-      status.style.color = "var(--accent-green)";
-      status.innerText =
-        "Thank you! Your form has been validated successfully. No message was sent.";
+  function initializeContactForm() {
+    const contactForm = document.getElementById("contactForm");
+
+    const formStatus = document.getElementById("formStatus");
+
+    // Stop if this is not the Contact page.
+
+    if (!contactForm) return;
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      // Check browser's built-in form validation.
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+
+        return;
+      }
+
+      // Display the success message.
+
+      if (formStatus) {
+        formStatus.style.display = "block";
+
+        formStatus.style.color = "var(--success)";
+
+        formStatus.textContent =
+          "Thank you! Your form has been validated successfully. No message was sent.";
+      }
+
+      // Clear the form fields.
+
       contactForm.reset();
     });
   }
+
+  /* =====================================================
+       7. INITIALIZE WEBSITE FEATURES
+       ===================================================== */
+
+  initializeThreatGuide();
+
+  initializeQuiz();
+
+  initializeContactForm();
+
+  /* =====================================================
+       8. GLOBAL FUNCTIONS
+       ===================================================== */
+
+  // Keep these functions available if needed by HTML.
+
+  window.openDetailModal = openDetailModal;
+
+  window.closeDetailModal = closeDetailModal;
 });
